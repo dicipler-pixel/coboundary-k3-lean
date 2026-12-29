@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# SCRIPT: DIRAC-TIME-LEAN-VERIFY-01
-"""Audit the Dirac Time Lean library after `lake build`.
+# SCRIPT: COBOUNDARY-K3-LEAN-VERIFY-01
+"""Audit the coboundary-k3 Lean library after `lake build`.
 
 Why each check proves what it claims:
 
