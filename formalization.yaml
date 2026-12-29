@@ -13,7 +13,8 @@ project:
     every k >= 3, with Sym(3) coefficients. Over the two-element field Kozlov proved the constant
     equals k/3 whenever k is not a power of two and is k/3 + O(1/k) when it is; at k = 4 and
     k = 8 it is 2 and 20/7, strictly above k/3, and at larger powers of two its exact value is
-    open. With Sym(3) coefficients the value k/3 is attained at every k, powers of two included.
+    not determined in his paper. With Sym(3) coefficients the value k/3 is attained at every
+    k >= 3, powers of two included.
   authors:
     - "Jeromie Beasley"
   license: "MIT"
@@ -25,11 +26,11 @@ classification:
   msc2020: ["05E45", "55U10", "20B30"]
 
 sources:
-  - title: "The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k >= 4"
+  - title: "The Permutation Coboundary Constant of the Complete Complex Is k/3 for Every k >= 4: Including the Powers of Two, with Four Hamming-Native Readings That Do Not Obstruct"
     authors:
       - "Jeromie Beasley"
     id: "doi:10.5281/zenodo.23245792"
-    type: "preprint"
+    type: "paper"
     location: "https://doi.org/10.5281/zenodo.23245792"
     relationship: "formalizes"
     note: "Version 7, 8 October 2026. The concept DOI 10.5281/zenodo.22090958 opens the newest version. Not peer reviewed."
@@ -40,7 +41,7 @@ sources:
       - "Michael Chapman"
       - "Alexander Lubotzky"
     id: "arXiv:2311.06706"
-    type: "article"
+    type: "paper"
     location: "Advances in Mathematics 463 (2025), 110117"
     relationship: "formalizes"
     note: "Proposition 3.2, the star-gauge lower bound, is formalized here in the counting convention as gaugeDist_mul_le."
@@ -50,17 +51,40 @@ sources:
     authors:
       - "Dmitry N. Kozlov"
     id: "arXiv:1610.07136"
-    type: "article"
-    location: "Graphs and Combinatorics 33 (2017)"
+    type: "paper"
+    location: "Graphs and Combinatorics 33 (2017), no. 6, 1543-1564"
     relationship: "adapts"
     note: "The staircase seeds (Definition 3.2) are Kozlov's. Their cut-minimality is proved directly here, following Lemma 3.8 and Corollary 3.13. Kozlov's paper treats coefficients in the two-element field."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Homological connectivity of random k-dimensional complexes"
+    authors:
+      - "Roy Meshulam"
+      - "Nolan Wallach"
+    id: "arXiv:math/0609773"
+    type: "paper"
+    location: "Random Structures and Algorithms 34 (2009), 408-417"
+    relationship: "background"
+    note: "Proposition 2.1 is the lower bound k/3 over the two-element field, the earlier analogue of the bound formalized here."
     license: "unknown"
     author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/TauCetiProject/TauCeti/pull/42983"
     relationship: "other"
-    note: "A Tau Ceti formalization of the Sym(3) constant, merged on 16 November 2026, written from a roadmap by the same author. This repository is independent of it and does not import it."
+    note: >-
+      The Tau Ceti library contains the same main theorem, TauCeti.h1_complete_movedNorm_fin_three,
+      for every finite linearly ordered vertex set with at least 3 elements, and the star bound for
+      any conjugation-invariant group norm, TauCeti.card_mul_gaugeDist_le. It goes further than this
+      repository: it also proves the infimum over all permutation degrees (TauCeti.h1Sym_complete),
+      the cross-degree constant (TauCeti.h1Err_complete) and Kozlov's theorem over the two-element
+      field away from powers of two (TauCeti.h1_complete_movedNorm_fin_two). It was written from a
+      roadmap by the same author and is related to this repository by descent: its files
+      Sym3/Complete.lean, Sym3/Witness.lean, Staircase.lean and GraphCochain.lean cite this
+      repository as a source, and Sym3/Complete.lean takes the k = 4 seed and the assembly of the
+      seeds from commit 7f5f2c6. This repository does not import or copy Tau Ceti code; its proof of
+      h1_eq_all was committed on 4 November 2026, before pull request 42983 was merged. The present
+      entry records the original development, with a statement that needs Mathlib only.
 
 status:
   scope: >-
@@ -70,11 +94,13 @@ status:
     and the gauge both take values in Sym(3) and both N and D are counts of moved points.
     Not formalized: the paper's statement for permutation coefficients of every degree, and its
     cross-degree convention in which a cochain may be repaired by a coboundary of another degree.
+    Tau Ceti proves the infimum over all degrees and a cross-degree constant (see
+    related_formalizations); this repository does not.
     The paper's readings of the defect through projector geometry, entropy and twisted torsion
     are not part of this formalization.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
@@ -92,9 +118,12 @@ automation:
     The research question, the choice of Sym(3) coefficients and the direction of the work are the
     author's. AI models searched the literature, wrote and repaired the Lean proofs and organised
     the repository. The structure of the replication module was drafted by Grok and completed with
-    Claude. The conversion to Lean's module system and this Palomar packaging were done by Claude.
-    No statement rests on a model's say-so: every theorem is kernel-checked, replayed by an
-    independent checker, axiom-audited, and compared with Challenge.lean by Comparator in CI.
+    Claude, and the staircase module was drafted with Grok's assistance. The conversion to Lean's
+    module system and this Palomar packaging were done by Claude.
+    No statement rests on a model's say-so. CI checks every theorem with Lean's kernel, replays every
+    module with leanchecker and audits the axioms of every public theorem. The three theorems in
+    comparator.json are also compared with Challenge.lean by Comparator and replayed in two
+    independently written kernels, nanoda and con-ron.
 
 fidelity:
   divergences: >-
@@ -105,13 +134,11 @@ fidelity:
 
 review:
   status: "self-assessed"
-  reviewers:
-    - "none"
   notes: >-
     No human mathematician other than the author has reviewed the paper or the statements.
     The definitions in Challenge.lean are copied word for word from the library and were read
-    against Section 1 of the paper. A related statement was reviewed and merged by the Tau Ceti
-    project.
+    against Section 1 of the paper. The Tau Ceti project separately merged a formalization of
+    the same theorem; that is not a review of this repository.
 
 alignment:
   namespace: "CoboundaryK3"

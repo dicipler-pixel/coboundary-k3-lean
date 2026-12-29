@@ -18,8 +18,9 @@ Jeromie Beasley
 
 ## The idea in one line
 
-Chapman and Lubotzky prove `h₁(K_k, Sym) ≥ k/3`. The paper shows the bound is attained for
-`k = 4, …, 8` by explicit `Sym(3)` cochains. Each witness gives an equality only if its gauge
+Chapman and Lubotzky prove `h₁(K_k, Sym) ≥ k/3`. The paper shows the bound is attained for every
+`k ≥ 4`, and this repository proves `h₁(K_k) = k/3` with `Sym(3)` coefficients for every `k ≥ 3`
+(`h1_eq_all`). For `k = 4, …, 8` there are explicit `Sym(3)` cochains. Each witness gives an equality only if its gauge
 minimum is the true minimum over every gauge. Lean now checks that exhaustively, so each
 `N/D = k/3` is a kernel-checked fact rather than a program's output.
 
@@ -28,7 +29,8 @@ gauge (zero exactly on coboundaries), and `h1 k` is the infimum of `N/D` over ev
 non-coboundary `Sym(3)` cochain on `K_k`. The witnesses give `h1 k ≤ k/3`, the star-gauge
 double count gives `k/3 ≤ h1 k`, and together `h1 k = k/3` for `k = 4, …, 8`. Balanced
 replication of the `k = 4` witness extends this to every multiple of four: `h1 (4q) = 4q/3` for
-every `q ≥ 1`.
+every `q ≥ 1`. Every other `k ≥ 3` is a multiple of an odd number `2t + 1 ≥ 3`, and Kozlov's
+staircase cochains on `2t + 1` vertices, replicated in the same way, give `h1 k = k/3` there.
 
 ## What is proved
 
@@ -94,7 +96,10 @@ The layout follows the [Palomar registry](https://palomar-registry.org/) templat
 [`formalization.yaml`](formalization.yaml) holds the metadata it asks for: sources, scope, what is
 not formalized, how AI was used, and the review status. Submissions go to
 https://submit.palomar-registry.org/. Every Lean file uses Lean's module system, as the registry
-requires. No human mathematician other than the author has reviewed the paper or the statements.
+requires. [Tau Ceti](https://github.com/TauCetiProject/TauCeti) contains a later formalization of the
+same theorem (`TauCeti.h1_complete_movedNorm_fin_three`), written from a roadmap by the same author and
+citing this repository; it also proves the all-degree and cross-degree statements that this
+repository does not. No human mathematician other than the author has reviewed the paper or the statements.
 
 ## The paper
 
@@ -112,9 +117,14 @@ Proposition 3.2 in [2].
 2. M. Chapman and A. Lubotzky, *Stability of homomorphisms, coverings and cocycles II: examples,
    applications and open problems*, Adv. Math. **463** (2025), 110117.
    [arXiv:2311.06706](https://arxiv.org/abs/2311.06706)
+3. D. N. Kozlov, *The first Cheeger constant of a simplex*, Graphs Combin. **33** (2017), no. 6,
+   1543–1564. [arXiv:1610.07136](https://arxiv.org/abs/1610.07136)
+4. R. Meshulam and N. Wallach, *Homological connectivity of random k-dimensional complexes*,
+   Random Structures Algorithms **34** (2009), 408–417.
+   [arXiv:math/0609773](https://arxiv.org/abs/math/0609773)
 
 ## Licence
 
 Copyright (c) 2026 Jeromie Beasley. Code and proofs: [MIT](LICENSE). Written text:
-[CC BY 4.0](LICENSE-CC-BY-4.0.md). See [`LICENSING.md`](LICENSING.md). Citation metadata is in
+[CC BY 4.0](LICENSE-CC-BY-4.0.md). Two scripts copied from Palomar's template: Apache 2.0. See [`LICENSING.md`](LICENSING.md). Citation metadata is in
 [`CITATION.cff`](CITATION.cff); how AI tools were used is stated in [`AI_USE.md`](AI_USE.md).
