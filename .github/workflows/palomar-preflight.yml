@@ -1,0 +1,23 @@
+# Run the Palomar registry's own mechanical verifier on one fixed public commit.
+# This is a preview: it submits nothing and registers nothing.
+name: Palomar preflight
+
+on:
+  pull_request:
+    paths: [.github/workflows/palomar-preflight.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: dicipler-pixel/coboundary-k3-lean
+      commit: 76716396a9aa99346db694434d4dc342e6517388
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: k3version001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
